@@ -24,7 +24,6 @@ if selected_region != "All":
 if selected_mode != "All":
     filtered = filtered[filtered["Ship Mode"] == selected_mode]
 
-# Score balancing lead-time reduction and normalized profit delta
 profit_scale = max(filtered["Profit_Delta"].abs().max(), 1.0) if not filtered.empty else 1.0
 filtered["Composite_Score"] = (
     speed_weight * filtered["Lead_Reduction_Pct"]
@@ -32,42 +31,52 @@ filtered["Composite_Score"] = (
 )
 filtered = filtered.sort_values("Composite_Score", ascending=False)
 
-tab1, tab2, tab3, tab4 = st.tabs([
-    "Factory Optimization Simulator",
-    "What-If Scenario Analysis",
-    "Recommendation Dashboard",
-    "Risk & Impact Panel",
-])
+# Top KPI Row
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("Candidate Options", len(filtered))
+c2.metric("Avg Lead Reduction", f"{filtered['Lead_Reduction_Pct'].mean():.2f}%" if not filtered.empty else "0.00%")
+c3.metric("Best Lead Reduction", f"{filtered['Lead_Reduction_Pct'].max():.2f}%" if not filtered.empty else "0.00%")
+c4.metric("Avg Profit Delta", f"${filtered['Profit_Delta'].mean():,.2f}" if not filtered.empty else "$0.00")
 
-with tab1:
-    st.subheader("Predicted Performance Across Candidate Factories")
-    st.dataframe(
-        filtered[[
-            "Current_Factory", "Candidate_Factory", "Region", "Ship Mode",
-            "Current_Lead_Days", "Sim_Lead_Days", "Lead_Reduction_Pct", "Profit_Delta", "Composite_Score"
-        ]].head(20),
-        use_container_width=True,
-    )
+st.info(
+    "Data Quality Note: Raw Order Date to Ship Date gaps in the source CSV span 904 to 1,642 days "
+    "(synthetic date offset), so ML training and reallocation simulations use Haversine distance + ship-mode lead times."
+)
 
-with tab2:
-    st.subheader("Current vs. Recommended Lead Time")
+# Visual Overview (Charts Side-by-Side)
+col_a, col_b = st.columns(2)
+with col_a:
+    st.subheader("Current vs. Simulated Lead Time (Days)")
     if not filtered.empty:
-        chart_df = filtered.groupby("Candidate_Factory")[["Current_Lead_Days", "Sim_Lead_Days"]].mean()
-        st.bar_chart(chart_df)
+        st.bar_chart(filtered.groupby("Candidate_Factory")[["Current_Lead_Days", "Sim_Lead_Days"]].mean())
+with col_b:
+    st.subheader("Profit Delta by Candidate Factory ($)")
+    if not filtered.empty:
+        st.bar_chart(filtered.groupby("Candidate_Factory")[["Profit_Delta"]].mean())
 
-with tab3:
-    st.subheader("Ranked Reassignment Suggestions")
-    st.dataframe(filtered.head(15), use_container_width=True)
-    st.caption("Model Evaluation Summary")
+# Tables Section
+st.subheader("Factory Optimization Simulator & Ranked Suggestions")
+st.dataframe(
+    filtered[[
+        "Current_Factory", "Candidate_Factory", "Region", "Ship Mode",
+        "Orders", "Current_Lead_Days", "Sim_Lead_Days", "Lead_Reduction_Pct",
+        "Profit_Delta", "Composite_Score"
+    ]].head(20),
+    use_container_width=True,
+)
+
+col_t1, col_t2 = st.columns(2)
+with col_t1:
+    st.subheader("Model Evaluation (RMSE / MAE / R²)")
     st.dataframe(metrics_df, use_container_width=True)
+with col_t2:
+    st.subheader("Route Clusters Summary")
+    st.dataframe(clusters_df.groupby("Route_Cluster")[["Orders", "Avg_Distance_km", "Avg_Lead_Time", "Total_Profit"]].mean().round(2), use_container_width=True)
 
-with tab4:
-    st.subheader("Profit Impact Alerts & High-Risk Warnings")
-    risky = filtered[filtered["Profit_Delta"] < 0]
-    if risky.empty:
-        st.success("No negative profit-impact reassignments in the current filter.")
-    else:
-        st.warning(f"{len(risky)} candidate routes show negative Profit_Delta — review before shifting.")
-        st.dataframe(risky[["Candidate_Factory", "Region", "Ship Mode", "Lead_Reduction_Pct", "Profit_Delta"]], use_container_width=True)
-    st.caption("Route Clusters")
-    st.dataframe(clusters_df, use_container_width=True)
+st.subheader("Risk & Impact Panel (Negative Profit Alerts)")
+risky = filtered[filtered["Profit_Delta"] < 0]
+if risky.empty:
+    st.success("No negative profit-impact reassignments in the current filter.")
+else:
+    st.warning(f"{len(risky)} candidate routes show negative Profit_Delta — review before shifting.")
+    st.dataframe(risky[["Candidate_Factory", "Region", "Ship Mode", "Lead_Reduction_Pct", "Profit_Delta"]], use_container_width=True)
