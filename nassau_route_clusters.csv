@@ -1,0 +1,75 @@
+Current_Factory,Region,Ship Mode,Orders,Avg_Distance_km,Avg_Lead_Time,Total_Sales,Total_Profit,Route_Cluster
+Lot's O' Nuts,Atlantic,First Class,300,3444.713293977644,10.15,4073.25,2813.35,1
+Lot's O' Nuts,Atlantic,Same Day,89,3444.7132939776434,8.65,1082.41,751.41,0
+Lot's O' Nuts,Atlantic,Second Class,304,3444.713293977644,11.65,4097.35,2833.05,1
+Lot's O' Nuts,Atlantic,Standard Class,968,3444.713293977644,13.65,12913.12,8917.82,1
+Lot's O' Nuts,Gulf,First Class,126,1594.0658024486543,6.04,1605.3700000000001,1109.67,0
+Lot's O' Nuts,Gulf,Same Day,49,1594.0658024486543,4.54,708.92,487.82,0
+Lot's O' Nuts,Gulf,Second Class,183,1594.0658024486543,7.54,2414.62,1671.62,0
+Lot's O' Nuts,Gulf,Standard Class,539,1594.0658024486543,9.54,7294.21,5044.31,1
+Lot's O' Nuts,Interior,First Class,165,2344.946759253819,7.710000000000001,2299.23,1590.13,0
+Lot's O' Nuts,Interior,Same Day,64,2344.946759253819,6.21,754.84,521.34,0
+Lot's O' Nuts,Interior,Second Class,275,2344.946759253819,9.21,3681.12,2554.22,0
+Lot's O' Nuts,Interior,Standard Class,817,2344.946759253819,11.210000000000003,11121.67,7687.87,1
+Lot's O' Nuts,Pacific,First Class,299,1107.87394480808,4.96,3872.06,2686.86,0
+Lot's O' Nuts,Pacific,Same Day,103,1107.87394480808,3.46,1263.29,872.69,0
+Lot's O' Nuts,Pacific,Second Class,358,1107.87394480808,6.46,4591.13,3161.33,0
+Lot's O' Nuts,Pacific,Standard Class,1053,1107.87394480808,8.46,14567.56,10067.56,1
+Secret Factory,Atlantic,First Class,17,1388.2633418742719,5.59,747.5,374.7,0
+Secret Factory,Atlantic,Same Day,3,1388.2633418742719,4.09,148.75,74.55,0
+Secret Factory,Atlantic,Second Class,8,1388.2633418742719,7.09,431.25,215.85,0
+Secret Factory,Atlantic,Standard Class,44,1388.2633418742719,9.09,1663.75,834.75,0
+Secret Factory,Gulf,First Class,5,1369.4684434027622,5.54,108.75,54.95,0
+Secret Factory,Gulf,Same Day,1,1369.4684434027622,4.04,5.0,2.6,0
+Secret Factory,Gulf,Second Class,12,1369.4684434027622,7.04,225.0,113.4,0
+Secret Factory,Gulf,Standard Class,19,1369.4684434027622,9.04,591.25,309.05,0
+Secret Factory,Interior,First Class,10,248.5383012766969,3.05,227.5,114.7,0
+Secret Factory,Interior,Same Day,3,248.5383012766969,1.55,91.25,45.849999999999994,0
+Secret Factory,Interior,Second Class,9,248.53830127669687,4.55,581.25,291.05,0
+Secret Factory,Interior,Standard Class,23,248.5383012766969,6.55,690.0,355.2,0
+Secret Factory,Pacific,First Class,15,2743.318178616945,8.6,696.25,366.45,0
+Secret Factory,Pacific,Same Day,4,2743.318178616945,7.1,57.5,29.1,0
+Secret Factory,Pacific,Second Class,14,2743.318178616945,10.1,631.25,316.25,0
+Secret Factory,Pacific,Standard Class,30,2743.318178616945,12.1,1691.25,846.25,0
+Sugar Shack,Atlantic,First Class,2,1935.0385050157622,6.8,16.99,10.24,0
+Sugar Shack,Atlantic,Same Day,1,1935.0385050157622,5.3,7.96,4.96,0
+Sugar Shack,Atlantic,Second Class,1,1935.0385050157622,8.3,7.5,3.5,0
+Sugar Shack,Atlantic,Standard Class,14,1935.0385050157622,10.3,86.16,45.11,0
+Sugar Shack,Gulf,Second Class,1,2042.57374708389,8.54,1.5,0.6,0
+Sugar Shack,Gulf,Standard Class,3,2042.57374708389,10.54,36.89,22.64,0
+Sugar Shack,Interior,First Class,2,965.134073037003,4.64,9.49,5.74,0
+Sugar Shack,Interior,Second Class,2,965.134073037003,6.14,7.5,3.2,0
+Sugar Shack,Interior,Standard Class,4,965.134073037003,8.14,27.75,14.45,0
+Sugar Shack,Pacific,Second Class,1,2408.7152451269853,9.35,6.0,2.8,0
+Sugar Shack,Pacific,Standard Class,2,2408.7152451269853,11.35,13.24,7.99,0
+The Other Factory,Atlantic,First Class,5,1529.493906505974,5.9,78.0,6.0,0
+The Other Factory,Atlantic,Same Day,2,1529.493906505974,4.4,19.5,1.5,0
+The Other Factory,Atlantic,Second Class,8,1529.493906505974,7.4,110.5,8.5,0
+The Other Factory,Atlantic,Standard Class,23,1529.493906505974,9.4,298.75,38.75,0
+The Other Factory,Gulf,First Class,4,781.6971265090668,4.24,42.25,3.25,0
+The Other Factory,Gulf,Same Day,3,781.6971265090668,2.74,38.25,9.25,0
+The Other Factory,Gulf,Second Class,3,781.6971265090668,5.739999999999999,26.0,2.0,0
+The Other Factory,Gulf,Standard Class,9,781.6971265090668,7.739999999999999,156.0,12.0,0
+The Other Factory,Interior,First Class,2,778.7762459072748,4.23,22.75,1.75,0
+The Other Factory,Interior,Second Class,2,778.7762459072748,5.73,19.5,1.5,0
+The Other Factory,Interior,Standard Class,7,778.7762459072748,7.7299999999999995,84.5,6.5,0
+The Other Factory,Pacific,First Class,6,2902.8288221363455,8.95,71.25,21.25,0
+The Other Factory,Pacific,Same Day,2,2902.8288221363455,7.45,22.75,1.75,0
+The Other Factory,Pacific,Second Class,8,2902.8288221363455,10.45,97.5,7.5,0
+The Other Factory,Pacific,Standard Class,16,2902.8288221363455,12.45,194.75,30.75,0
+Wicked Choccy's,Atlantic,First Class,172,1149.7553370582552,5.06,2059.5,1342.06,0
+Wicked Choccy's,Atlantic,Same Day,64,1149.7553370582552,3.56,898.5,584.98,0
+Wicked Choccy's,Atlantic,Second Class,227,1149.7553370582552,6.56,3024.0,1970.72,0
+Wicked Choccy's,Atlantic,Standard Class,734,1149.7553370582552,8.56,9432.5,6141.9,1
+Wicked Choccy's,Gulf,First Class,99,1385.3794485518843,5.579999999999999,1181.0,769.08,0
+Wicked Choccy's,Gulf,Same Day,30,1385.3794485518843,4.08,379.5,247.06,0
+Wicked Choccy's,Gulf,Second Class,130,1385.3794485518843,7.08,1947.5,1268.1,0
+Wicked Choccy's,Gulf,Standard Class,404,1385.3794485518843,9.08,5485.25,3573.27,1
+Wicked Choccy's,Interior,First Class,124,1234.191707656564,5.24,1602.0,1043.16,0
+Wicked Choccy's,Interior,Same Day,53,1234.191707656564,3.7399999999999998,587.25,382.63,0
+Wicked Choccy's,Interior,Second Class,177,1234.191707656564,6.74,2450.5,1595.94,0
+Wicked Choccy's,Interior,Standard Class,596,1234.191707656564,8.74,7779.5,5067.26,1
+Wicked Choccy's,Pacific,First Class,195,3789.8744779411627,10.92,2606.25,1697.75,1
+Wicked Choccy's,Pacific,Same Day,76,3789.874477941163,9.42,1048.0,683.24,0
+Wicked Choccy's,Pacific,Second Class,256,3789.8744779411627,12.42,3509.25,2285.39,1
+Wicked Choccy's,Pacific,Standard Class,815,3789.8744779411627,14.42,11362.25,7401.03,1
